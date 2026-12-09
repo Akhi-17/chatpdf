@@ -1,0 +1,23 @@
+# Java
+target/
+*.class
+
+# React
+node_modules/
+dist/
+
+# IntelliJ
+.idea/
+*.iml
+
+# Environment variables
+.env
+.env.*
+!.env.example
+
+# Logs
+*.log
+
+# Operating system
+.DS_Store
+Thumbs.db

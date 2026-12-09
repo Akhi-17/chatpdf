@@ -1,0 +1,48 @@
+spring:
+  application:
+    name: pdf-rag
+  datasource:
+    url: ${DB_URL:jdbc:postgresql://localhost:5433/rag}
+    username: ${DB_USERNAME:rag}
+    password: ${DB_PASSWORD:rag}
+  sql:
+    init:
+      mode: always
+  servlet:
+    multipart:
+      max-file-size: 1000MB
+      max-request-size: 1010MB
+  ai:
+    ollama:
+      base-url: ${OLLAMA_BASE_URL:http://localhost:11434}
+      chat:
+        options:
+          model: llama3.2
+          temperature: 0.2
+      embedding:
+        options:
+          model: nomic-embed-text
+    vectorstore:
+      pgvector:
+        initialize-schema: true
+        index-type: HNSW
+        distance-type: COSINE_DISTANCE
+        dimensions: 768
+
+server:
+  port: 8080
+
+app:
+  jwt:
+    secret: ${JWT_SECRET:pdf-rag-local-development-secret-change-this-32-bytes-min}
+
+  retrieval:
+    top-k: 8
+    summary-top-k: 16
+    similarity-threshold: 0.20
+
+  cors-origin: http://localhost:5173
+
+  ocr:
+    tesseract-executable: "C:/Program Files/Tesseract-OCR/tesseract.exe"
+    tesseract-data-path: "C:/Program Files/Tesseract-OCR/tessdata"
