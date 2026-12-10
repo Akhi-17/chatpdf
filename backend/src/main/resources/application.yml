@@ -58,9 +58,9 @@ app:
     secret: ${JWT_SECRET:pdf-rag-local-development-secret-change-this-32-bytes-min}
 
   retrieval:
-    top-k: 12
-    summary-top-k: 24
-    similarity-threshold: 0.0
+    top-k: 4
+    summary-top-k: 6
+    similarity-threshold: 0.20
 
   cors-origin: ${APP_CORS_ORIGIN:http://localhost:5173}
 

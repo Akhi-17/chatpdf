@@ -20,7 +20,7 @@ public class AppConfig implements WebMvcConfigurer {
     @Bean
     ChatMemory chatMemory() {
         // In-memory, last 10 messages per conversation.
-        return MessageWindowChatMemory.builder().maxMessages(10).build();
+        return MessageWindowChatMemory.builder().maxMessages(4).build();
     }
 
     @Bean
