@@ -1,27 +1,48 @@
 spring:
-  application:
-    name: pdf-rag
   datasource:
     url: ${DB_URL:jdbc:postgresql://localhost:5433/rag}
     username: ${DB_USERNAME:rag}
     password: ${DB_PASSWORD:rag}
+
+    hikari:
+      maximum-pool-size: 3
+      minimum-idle: 1
+      connection-timeout: 60000
+
   sql:
     init:
       mode: always
   servlet:
     multipart:
-      max-file-size: 1000MB
-      max-request-size: 1010MB
+      max-file-size: 20MB
+      max-request-size: 25MB
   ai:
-    ollama:
-      base-url: ${OLLAMA_BASE_URL:http://localhost:11434}
+    model:
+      chat: openai
+      embedding: openai
+      image: none
+      audio:
+        speech: none
+        transcription: none
+      moderation: none
+
+    openai:
       chat:
+        api-key: ${GROQ_API_KEY}
+        base-url: https://api.groq.com
+        completions-path: /openai/v1/chat/completions
         options:
-          model: llama3.2
+          model: openai/gpt-oss-20b
           temperature: 0.2
+
       embedding:
+        api-key: ${GEMINI_API_KEY}
+        base-url: https://generativelanguage.googleapis.com
+        embeddings-path: /v1beta/openai/embeddings
         options:
-          model: nomic-embed-text
+          model: gemini-embedding-001
+          dimensions: 768
+
     vectorstore:
       pgvector:
         initialize-schema: true
@@ -37,11 +58,11 @@ app:
     secret: ${JWT_SECRET:pdf-rag-local-development-secret-change-this-32-bytes-min}
 
   retrieval:
-    top-k: 8
-    summary-top-k: 16
-    similarity-threshold: 0.20
+    top-k: 12
+    summary-top-k: 24
+    similarity-threshold: 0.0
 
-  cors-origin: http://localhost:5173
+  cors-origin: ${APP_CORS_ORIGIN:http://localhost:5173}
 
   ocr:
     tesseract-executable: "C:/Program Files/Tesseract-OCR/tesseract.exe"
